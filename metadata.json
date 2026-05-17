@@ -1,0 +1,6 @@
+{
+  "name": "Flea-Market-001",
+  "description": "Flea-Market-001 - Art ecosystem platform building diverse artistic practices and archival media experiments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@600;900&family=Inter:wght@900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-noto: "Noto Sans SC", sans-serif;
+  --font-serif: "Noto Serif SC", serif;
+}
+
+:root {
+  background-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: transparent;
+  cursor: none !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  min-height: 100%;
+}
+
+/* Grainy texture overlay - optimized for performance */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  background-image: url("https://flea-market-001-1401308004.cos.ap-guangzhou.myqcloud.com/noise.png");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+/* Hide scrollbar for the image row */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Condensed Black style for the title - Using Inter for Windows compatibility */
+.font-condensed-black {
+  font-family: 'Inter', "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  font-stretch: normal; /* font-stretch is unreliable on Windows, using Inter 900 + tracking instead */
+}
+
+/* Bold style for MENU */
+.font-helvetica-bold {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+}
+
+/* Heavy Serif for Intro Names */
+.font-serif-heavy {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 900;
+}
+
+/* Marquee Animation */
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.marquee-content {
+  display: flex;
+  animation: marquee-scroll var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--marquee-end));
+  }
+}
